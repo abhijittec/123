@@ -1,0 +1,73 @@
+{
+  "dataset": "PneumoniaMNIST",
+  "source": "MedMNIST pneumoniamnist.npz train/val/test splits",
+  "input": "28x28 grayscale, pixels divided by 255",
+  "classes": {
+    "0": "normal",
+    "1": "pneumonia"
+  },
+  "model": "logreg-C1.0",
+  "parameters": 785,
+  "runtime": "json-weights (small in-browser forward pass, no GPU)",
+  "selection": "highest validation AUC; threshold maximizes validation balanced accuracy",
+  "validation": {
+    "accuracy": 0.9312977099236641,
+    "auc": 0.9904979529658193,
+    "threshold": 0.75,
+    "confusionMatrix": {
+      "labels": [
+        "normal",
+        "pneumonia"
+      ],
+      "matrix": [
+        [
+          133,
+          2
+        ],
+        [
+          34,
+          355
+        ]
+      ],
+      "tn": 133,
+      "fp": 2,
+      "fn": 34,
+      "tp": 355
+    },
+    "n": 524,
+    "positiveRate": 0.7423664122137404
+  },
+  "test": {
+    "accuracy": 0.8766025641025641,
+    "auc": 0.9256245890861275,
+    "threshold": 0.75,
+    "confusionMatrix": {
+      "labels": [
+        "normal",
+        "pneumonia"
+      ],
+      "matrix": [
+        [
+          176,
+          58
+        ],
+        [
+          19,
+          371
+        ]
+      ],
+      "tn": 176,
+      "fp": 58,
+      "fn": 19,
+      "tp": 371
+    },
+    "n": 624,
+    "positiveRate": 0.625
+  },
+  "counts": {
+    "train": 3882,
+    "val": 524,
+    "test": 624
+  },
+  "disclaimer": "Research demo on 28x28 PneumoniaMNIST. Not a medical device and not a diagnosis."
+}
