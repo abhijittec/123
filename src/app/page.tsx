@@ -1,29 +1,29 @@
-import { CommunityCounters } from "@/components/sections/community-counters";
-import { EventDetails } from "@/components/sections/event-details";
-import { SiteFooter } from "@/components/sections/footer";
-import { Hero } from "@/components/sections/hero";
-import { Highlights } from "@/components/sections/highlights";
-import { Invitation } from "@/components/sections/invitation";
-import { RegistrationSection } from "@/components/sections/registration-form";
-import { StickyMobileCta } from "@/components/sections/sticky-cta";
+import type { Metadata } from "next";
+import { CxrDemo } from "@/components/cxr/cxr-demo";
+
+export const metadata: Metadata = {
+  title: { absolute: "Chest X-ray research demo" },
+  description:
+    "Research demo that scores 28×28 PneumoniaMNIST samples. Not a medical device and not a diagnosis.",
+  applicationName: "Chest X-ray research demo",
+  keywords: ["PneumoniaMNIST", "research demo"],
+  robots: { index: false, follow: false },
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: "Chest X-ray research demo",
+    description:
+      "Research demo that scores 28×28 PneumoniaMNIST samples. Not a medical device and not a diagnosis.",
+    url: "/",
+    siteName: "Chest X-ray research demo",
+  },
+  twitter: {
+    card: "summary",
+    title: "Chest X-ray research demo",
+    description:
+      "Research demo that scores 28×28 PneumoniaMNIST samples. Not a medical device and not a diagnosis.",
+  },
+};
 
 export default function HomePage() {
-  return (
-    <>
-      <a
-        href="#register"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-gold focus:px-4 focus:py-2 focus:text-primary-foreground"
-      >
-        Skip to registration
-      </a>
-      <Hero />
-      <Invitation />
-      <EventDetails />
-      <Highlights />
-      <CommunityCounters />
-      <RegistrationSection />
-      <SiteFooter />
-      <StickyMobileCta />
-    </>
-  );
+  return <CxrDemo />;
 }
